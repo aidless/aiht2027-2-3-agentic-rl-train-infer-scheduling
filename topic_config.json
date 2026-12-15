@@ -1,0 +1,19 @@
+{
+  "code": "2.3",
+  "title": "面向 Agentic RL 的轻量化训推协同调度与一致性保障框架（SGLang × ms-swift / Miles ）",
+  "direction": "方向二 · Post-training",
+  "required_packages": [
+    "torch",
+    "transformers",
+    "swift"
+  ],
+  "required_commands": [
+    "git"
+  ],
+  "required_paths": [
+    "data/tasks"
+  ],
+  "hardware_notes": [
+    "GPU 训练与推理环境，规模待固定模型后确认"
+  ]
+}
