@@ -1,0 +1,137 @@
+{
+  "data_kind": "discrete_event_simulation_cpu_only",
+  "params": {
+    "n_iterations": 60,
+    "samples_per_iter": 8,
+    "sample_time_base": 1.0,
+    "train_time_base": 2.0,
+    "update_interval": 3,
+    "max_version_lag": 4,
+    "infer_share": 0.5,
+    "seed": 20261216
+  },
+  "param_notes": {
+    "sample_time_base": "单样本采样时长，仿真单位；资源按 1/infer_share 缩放",
+    "train_time_base": "每训练步训练时长，仿真单位；资源按 1/train_share 缩放",
+    "update_interval": "异步模式权重版本发布周期（步）；同步模式恒按步发布",
+    "max_version_lag": "异步样本版本滞后上限（版本差），超限丢弃计数",
+    "infer_share": "训推总资源归一化为 1.0 后的推理占比，扫描变量"
+  },
+  "sync": {
+    "wall_time": 361.1801266073023,
+    "lag": {
+      "n": 480,
+      "mean": 0.0,
+      "max": 0
+    },
+    "dropped": 0,
+    "version_at_end": 60,
+    "traceable": true
+  },
+  "async": {
+    "wall_time": 239.5597921580674,
+    "lag": {
+      "n": 480,
+      "mean": 0.3333333333333333,
+      "max": 1
+    },
+    "dropped": 0,
+    "version_at_end": 20,
+    "traceable": true
+  },
+  "resource_scan_sync": [
+    {
+      "mode": "sync",
+      "infer_share": 0.25,
+      "wall_time": 400.574368152705,
+      "lag_mean": 0.0,
+      "lag_max": 0,
+      "n_samples": 480,
+      "dropped": 0
+    },
+    {
+      "mode": "sync",
+      "infer_share": 0.4,
+      "wall_time": 350.91706917728425,
+      "lag_mean": 0.0,
+      "lag_max": 0,
+      "n_samples": 480,
+      "dropped": 0
+    },
+    {
+      "mode": "sync",
+      "infer_share": 0.5,
+      "wall_time": 361.1801266073023,
+      "lag_mean": 0.0,
+      "lag_max": 0,
+      "n_samples": 480,
+      "dropped": 0
+    },
+    {
+      "mode": "sync",
+      "infer_share": 0.6,
+      "wall_time": 401.54152792126274,
+      "lag_mean": 0.0,
+      "lag_max": 0,
+      "n_samples": 480,
+      "dropped": 0
+    },
+    {
+      "mode": "sync",
+      "infer_share": 0.75,
+      "wall_time": 562.572636133435,
+      "lag_mean": 0.0,
+      "lag_max": 0,
+      "n_samples": 480,
+      "dropped": 0
+    }
+  ],
+  "resource_scan_async": [
+    {
+      "mode": "async",
+      "infer_share": 0.25,
+      "wall_time": 159.70652810537823,
+      "lag_mean": 0.6666666666666666,
+      "lag_max": 1,
+      "n_samples": 480,
+      "dropped": 0
+    },
+    {
+      "mode": "async",
+      "infer_share": 0.4,
+      "wall_time": 199.6331601317229,
+      "lag_mean": 0.3333333333333333,
+      "lag_max": 1,
+      "n_samples": 480,
+      "dropped": 0
+    },
+    {
+      "mode": "async",
+      "infer_share": 0.5,
+      "wall_time": 239.5597921580674,
+      "lag_mean": 0.3333333333333333,
+      "lag_max": 1,
+      "n_samples": 480,
+      "dropped": 0
+    },
+    {
+      "mode": "async",
+      "infer_share": 0.6,
+      "wall_time": 299.4497401975843,
+      "lag_mean": 0.3333333333333333,
+      "lag_max": 1,
+      "n_samples": 480,
+      "dropped": 0
+    },
+    {
+      "mode": "async",
+      "infer_share": 0.75,
+      "wall_time": 479.1195843161348,
+      "lag_mean": 0.3333333333333333,
+      "lag_max": 1,
+      "n_samples": 480,
+      "dropped": 0
+    }
+  ],
+  "limitations": "仿真墙钟为仿真时间单位非真实 GPU 时间；真实相同训练效果时间待 GPU 训推阶梯"
+}

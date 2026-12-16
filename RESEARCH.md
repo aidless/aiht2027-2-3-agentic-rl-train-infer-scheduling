@@ -67,3 +67,14 @@
 - 判据硬门：仿真中异步不降低可追溯性（每样本带权重版本）；参数表与假设逐项登记。真实相同训练效果时间待 GPU 训推阶梯。
 - 当前阻塞/下一步：SGLang×ms-swift/Miles 真实训推环境待确认。
 - 依据：本地五簇深挖档案 `aiht2027-research/dossiers/systems-hardware-cluster.md §2.4`（外部数字仅引用其中已核验标注者，未核实项不得引用）。本节是研究设计回写，不代表核心原型已完成。
+
+## 本轮实测（2026-12-16 全做批次）
+
+- 交付：`src/schedule_sim.py`（离散事件仿真，参数登记表含逐项假设说明）、`scripts/run_demo.py`、`tests/test_schedule_sim.py`。
+- 仿真参数（默认档，全部显式登记）：n_iterations=60，samples_per_iter=8，sample_time_base=1.0，train_time_base=2.0，update_interval=3（异步权重发布周期），max_version_lag=4（超限样本丢弃计数），infer_share=0.5（扫描变量），seed=20261216。总资源归一化为 1.0，段耗时按 1/share 缩放；每样本记录 (sample_id, weight_version, train_version_at_use, lag)。
+- 实测结果（`python3 scripts/run_demo.py` → `results/demo.json`，可复跑）：
+  - 同步：仿真墙钟 361.18，滞后 mean=0.000/max=0（恒定），n=480，dropped=0，版本末值 60。
+  - 异步：仿真墙钟 239.56，滞后 mean=0.333/max=1（≤上限 4），n=480，dropped=0；两模式 `verify_traceability()` 均 True（每样本版本可查、滞后恒等式成立）。
+  - 资源配比扫描（infer_share 0.25/0.4/0.5/0.6/0.75）：同步墙钟 400.6/350.9/361.2/401.5/562.6（U 型，最优附近 0.4）；异步墙钟 159.7/199.6/239.6/299.4/479.1（随推理占比单调递增，采样与训练重叠时墙钟由训练段主导）。
+  - `python3 -m unittest discover -s tests -v`：8 tests OK（含可追溯断言、同步滞后恒定、扫描单调性抽查）。
+- 限制：仿真墙钟为仿真时间单位、非真实 GPU 时间；真实「相同训练效果时间」与配比最优区间待 GPU 训推阶梯（固定模型/任务集/效果量定义后另测），本轮只证明版本追踪格式与调度仿真逻辑可复算。
